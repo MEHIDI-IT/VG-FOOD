@@ -1,0 +1,30 @@
+{
+  "name": "মানি এন্ড স্টক ম্যানেজার | Money & Stock Manager",
+  "short_name": "MSM",
+  "description": "Track daily cash in/out and stock in/out for your shop, in Bengali and English.",
+  "id": "/VG-FOOD/",
+  "start_url": "https://mehidi-it.github.io/VG-FOOD/index.html",
+  "scope": "https://mehidi-it.github.io/VG-FOOD/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f3f1",
+  "theme_color": "#800000",
+  "lang": "bn",
+  "dir": "ltr",
+  "categories": ["business", "finance", "productivity"],
+  "prefer_related_applications": false,
+  "related_applications": [],
+  "icons": [
+    { "src": "https://mehidi-it.github.io/VG-FOOD/icons/icon-48.png",  "sizes": "48x48",   "type": "image/png", "purpose": "any" },
+    { "src": "https://mehidi-it.github.io/VG-FOOD/icons/icon-72.png",  "sizes": "72x72",   "type": "image/png", "purpose": "any" },
+    { "src": "https://mehidi-it.github.io/VG-FOOD/icons/icon-96.png",  "sizes": "96x96",   "type": "image/png", "purpose": "any" },
+    { "src": "https://mehidi-it.github.io/VG-FOOD/icons/icon-128.png", "sizes": "128x128", "type": "image/png", "purpose": "any" },
+    { "src": "https://mehidi-it.github.io/VG-FOOD/icons/icon-144.png", "sizes": "144x144", "type": "image/png", "purpose": "any" },
+    { "src": "https://mehidi-it.github.io/VG-FOOD/icons/icon-152.png", "sizes": "152x152", "type": "image/png", "purpose": "any" },
+    { "src": "https://mehidi-it.github.io/VG-FOOD/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "https://mehidi-it.github.io/VG-FOOD/icons/icon-384.png", "sizes": "384x384", "type": "image/png", "purpose": "any" },
+    { "src": "https://mehidi-it.github.io/VG-FOOD/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "https://mehidi-it.github.io/VG-FOOD/icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": []
+}
