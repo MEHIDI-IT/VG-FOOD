@@ -1,71 +1,30 @@
-/* Money & Stock Manager - Service Worker
-   Caches the app shell so it loads instantly and works offline.
-   Bump CACHE_NAME whenever you change index.html/manifest/icons so
-   users pick up the new version instead of a stale cached one. */
-
-const CACHE_NAME = 'msm-cache-v3';
-const APP_SHELL = [
-  './',
-  './index.html',
-  './manifest.json',
-  './icon-48.png',
-  './icon-72.png',
-  './icon-96.png',
-  './icon-128.png',
-  './icon-144.png',
-  './icon-152.png',
-  './icon-192.png',
-  './icon-384.png',
-  './icon-512.png',
-  './icon-512-maskable.png'
-];
-
-// Install: pre-cache the app shell.
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_SHELL))
-      .then(() => self.skipWaiting())
-  );
-});
-
-// Activate: clean up old caches.
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((key) => key !== CACHE_NAME)
-          .map((key) => caches.delete(key))
-      )
-    ).then(() => self.clients.claim())
-  );
-});
-
-// Fetch: cache-first for app shell, network-first fallback for everything else,
-// with an offline fallback to the cached index.html for navigations.
-self.addEventListener('fetch', (event) => {
-  const { request } = event;
-  if (request.method !== 'GET') return;
-
-  event.respondWith(
-    caches.match(request).then((cached) => {
-      if (cached) return cached;
-
-      return fetch(request)
-        .then((response) => {
-          // Only cache successful, basic (same-origin) responses.
-          if (response && response.status === 200 && response.type === 'basic') {
-            const clone = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
-          }
-          return response;
-        })
-        .catch(() => {
-          if (request.mode === 'navigate') {
-            return caches.match('./index.html');
-          }
-        });
-    })
-  );
-});
+{
+  "name": "মানি এন্ড স্টক ম্যানেজার | Money & Stock Manager",
+  "short_name": "MSM",
+  "description": "Track daily cash in/out and stock in/out for your shop, in Bengali and English.",
+  "id": "/VG-FOOD/",
+  "start_url": "https://mehidi-it.github.io/VG-FOOD/index.html",
+  "scope": "https://mehidi-it.github.io/VG-FOOD/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f3f1",
+  "theme_color": "#800000",
+  "lang": "bn",
+  "dir": "ltr",
+  "categories": ["business", "finance", "productivity"],
+  "prefer_related_applications": false,
+  "related_applications": [],
+  "icons": [
+    { "src": "https://mehidi-it.github.io/VG-FOOD/icon-48.png",  "sizes": "48x48",   "type": "image/png", "purpose": "any" },
+    { "src": "https://mehidi-it.github.io/VG-FOOD/icon-72.png",  "sizes": "72x72",   "type": "image/png", "purpose": "any" },
+    { "src": "https://mehidi-it.github.io/VG-FOOD/icon-96.png",  "sizes": "96x96",   "type": "image/png", "purpose": "any" },
+    { "src": "https://mehidi-it.github.io/VG-FOOD/icon-128.png", "sizes": "128x128", "type": "image/png", "purpose": "any" },
+    { "src": "https://mehidi-it.github.io/VG-FOOD/icon-144.png", "sizes": "144x144", "type": "image/png", "purpose": "any" },
+    { "src": "https://mehidi-it.github.io/VG-FOOD/icon-152.png", "sizes": "152x152", "type": "image/png", "purpose": "any" },
+    { "src": "https://mehidi-it.github.io/VG-FOOD/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "https://mehidi-it.github.io/VG-FOOD/icon-384.png", "sizes": "384x384", "type": "image/png", "purpose": "any" },
+    { "src": "https://mehidi-it.github.io/VG-FOOD/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "https://mehidi-it.github.io/VG-FOOD/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": []
+}
