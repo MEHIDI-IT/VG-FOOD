@@ -3,21 +3,21 @@
    Bump CACHE_NAME whenever you change index.html/manifest/icons so
    users pick up the new version instead of a stale cached one. */
 
-const CACHE_NAME = 'msm-cache-v2';
+const CACHE_NAME = 'msm-cache-v3';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.json',
-  './icons/icon-48.png',
-  './icons/icon-72.png',
-  './icons/icon-96.png',
-  './icons/icon-128.png',
-  './icons/icon-144.png',
-  './icons/icon-152.png',
-  './icons/icon-192.png',
-  './icons/icon-384.png',
-  './icons/icon-512.png',
-  './icons/icon-512-maskable.png'
+  './icon-48.png',
+  './icon-72.png',
+  './icon-96.png',
+  './icon-128.png',
+  './icon-144.png',
+  './icon-152.png',
+  './icon-192.png',
+  './icon-384.png',
+  './icon-512.png',
+  './icon-512-maskable.png'
 ];
 
 // Install: pre-cache the app shell.
